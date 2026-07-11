@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | MedScan+</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --hc-pink: #f8bbd0;
+            --hc-dark-pink: #e91e63;
+            --hc-blue: #e3f2fd;
+            --hc-dark-blue: #0277bd;
+            --hc-text: #37474f;
+            --hc-bg: #f8fafd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: var(--hc-bg);
+            color: var(--hc-text);
+        }
+
+        /* --- Navbar Styles --- */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--hc-dark-blue) !important;
+            letter-spacing: -1px;
+        }
+
+        .nav-link {
+            color: var(--hc-text) !important;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--hc-dark-pink) !important;
+        }
+
+        .btn-hc {
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 50px;
+            padding: 8px 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-hc:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* --- Profile Page Content --- */
+        .profile-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .user-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .user-info-flex {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* --- Profile Image Container --- */
+        .profile-image-container {
+            width: 85px;
+            height: 85px;
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--hc-blue);
+            background: var(--hc-blue);
+        }
+
+        .profile-icon {
+            width: 100%;
+            height: 100%;
+            background: var(--hc-blue);
+            color: var(--hc-dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .user-details h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-details p {
+            margin: 0;
+            color: #777;
+        }
+
+        .history-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .history-card h3 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0d6efd;
+        }
+
+        /* --- Custom Table Styling --- */
+        .table-responsive {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background-color: var(--hc-blue);
+        }
+
+        .table thead th {
+            border: none;
+            color: var(--hc-dark-blue);
+            font-weight: 600;
+            padding: 15px;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .bg-malignant { background: #ffebee; color: #d32f2f; }
+        .bg-benign { background: #e8f5e9; color: #2e7d32; }
+
+        .logout-btn {
+            background: transparent;
+            color: #d32f2f;
+            border: 2px solid #d32f2f;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #d32f2f;
+            color: white;
+        }
+
+        /* Brand Text */
+        .brand-container { display: flex; flex-direction: column; line-height: 1; }
+        .brand-subtitle { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #6c757d; font-weight: 700; margin-top: 3px; animation: subtitlePulse 3s ease-in-out infinite; }
+        @keyframes subtitlePulse { 0% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); color: #0d6efd; } 100% { opacity: 0.6; transform: scale(1); } }
+
+        @media (max-width: 768px) {
+            .user-card { flex-direction: column; text-align: center; }
+            .user-info-flex { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html" style="text-decoration: none;">
+            <div class="brand-container">
+                <span class="fw-bold text-primary fs-3">MedScan+</span>
+                <span class="brand-subtitle">Breast Cancer Detection</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link px-3" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="about.html">Our Mission</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="prediction.html">Predict Cancer</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="how-it-works.html">How-It-Works</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3" id="auth-buttons">
+                <a href="login.html" class="text-dark text-decoration-none fw-semibold">Login/Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="profile-container">
+    <div class="user-card">
+        <div class="user-info-flex">
+            <div class="profile-image-container">
+                <div id="avatarContainer">
+                    <div class="profile-icon"><i class='bx bx-user'></i></div>
+                </div>
+            </div>
+            
+            <div class="user-details">
+                <h2>
+                    <span id="name">Loading...</span>
+                </h2>
+                <p id="email">Loading...</p>
+            </div>
+        </div>
+        <button onclick="logout()" class="logout-btn">
+            <i class='bx bx-log-out'></i> Logout
+        </button>
+    </div>
+
+    <div class="history-card">
+        <h3><i class='bx bx-history'></i> Prediction History</h3>
+        
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Ref ID</th>
+                        <th>Patient Name</th> 
+                        <th>Radius</th>
+                        <th>Texture</th>
+                        <th>Perimeter</th>
+                        <th>Area</th>
+                        <th>Smoothness</th> 
+                        <th>Result</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="history">
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">Fetching data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = "http://localhost:5000";
+    
+    let username = localStorage.getItem("userName");
+    const email = localStorage.getItem("userEmail");
+
+    // 1. Navbar Update Logic
+    function updateNavbar() {
+        const currentUser = localStorage.getItem("userName");
+        const authBtnArea = document.getElementById('auth-buttons');
+
+        if (currentUser) {
+            authBtnArea.innerHTML = `
+                <span class="fw-bold me-2 text-primary">Hi, ${currentUser}</span>
+                <a href="profile.html" class="btn-hc me-2" style="text-decoration:none; color:white;">Profile</a>
+                <button onclick="logout()" class="btn btn-outline-danger btn-sm rounded-pill">Logout</button>
+            `;
+        } else {
+    // Agar login nahi hai: Toh blue background wala button dikhega
+    authBtnArea.innerHTML = `
+        <a href="login.html" class="btn btn-primary rounded-pill fw-semibold text-white">Login/Register</a>
+    `;
+}
+    }
+
+    // 2. Profile Image Load Functionality
+    function loadProfileImage() {
+        const savedImage = localStorage.getItem("userProfilePic");
+        const avatarContainer = document.getElementById("avatarContainer");
+        if (savedImage && savedImage !== "null" && savedImage !== "") {
+            avatarContainer.innerHTML = `<img src="${savedImage}" class="profile-avatar" alt="User Profile">`;
+        } else {
+            avatarContainer.innerHTML = `<div class="profile-icon"><i class='bx bx-user'></i></div>`;
+        }
+    }
+
+    // 3. Session Security Verification
+    if (!username || !email) {
+        alert("Please login to access your profile.");
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("name").innerText = username;
+        document.getElementById("email").innerText = email;
+        updateNavbar();
+        loadProfileImage(); 
+        loadHistory();
+    }
+
+    // 4. Fetch and Load Database Records
+    async function loadHistory() {
+        try {
+            const res = await fetch(`${API_URL}/history/${username}`);
+            const data = await res.json();
+            const historyBody = document.getElementById("history");
+
+            if (data.length === 0) {
+                historyBody.innerHTML = `<tr><td colspan="9" class="text-center py-4">No records found.</td></tr>`;
+                return;
+            }
+
+            let rows = "";
+            data.forEach(item => {
+                const statusClass = item.result.toLowerCase() === "malignant" ? "bg-malignant" : "bg-benign";
+                
+                // item.id se primary key fetch hogi jo real-time dynamically assign hoti hai
+                rows += `
+                <tr>
+                    <td class="text-muted font-monospace">#${item.id || 'N/A'}</td>
+                    <td><b>${item.patient_name || 'N/A'}</b></td> 
+                    <td>${item.radius_mean}</td>
+                    <td>${item.texture_mean}</td>
+                    <td>${item.perimeter_mean}</td>
+                    <td>${item.area_mean}</td>
+                    <td>${item.smoothness_mean}</td>
+                    <td><span class="status-badge ${statusClass}">${item.result}</span></td>
+                    <td class="text-muted small">${new Date(item.created_at).toLocaleDateString()}</td>
+                </tr>`;
+            });
+
+            historyBody.innerHTML = rows;
+        } catch (err) {
+            document.getElementById("history").innerHTML = `<tr><td colspan="9" class="text-center text-danger py-4">Error loading data.</td></tr>`;
+        }
+    }
+
+    // 5. Logout Execution
+    function logout() {
+        if(confirm("Are you sure you want to logout?")) {
+            localStorage.clear();
+            window.location.href = "index.html"; 
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Analysis Report | MedScan+</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        body { background: #f4f7f6; font-family: 'Segoe UI', sans-serif; color: #333; }
+        .result-card { background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); border-top: 8px solid #0d6efd; }
+        .result-icon { font-size: 55px; margin-bottom: 5px; text-align: center; }
+        .benign { color: #28a745; }
+        .malignant { color: #dc3545; }
+        .reason-box { text-align: left; background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 5px solid #0d6efd; min-height: 130px; }
+        .btn-custom { border-radius: 50px; padding: 12px 30px; font-weight: 600; }
+        .table thead { background-color: #f8f9fa; }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="d-flex flex-column" style="line-height: 1;">
+                    <span class="fw-bold text-primary fs-3">MedScan+</span>
+                    <span class="text-muted small fw-bold" style="font-size: 10px; letter-spacing: 1px;">CLINICAL REPORTING</span>
+                </div>
+            </a>
+            <div id="nav-user" class="ms-auto fw-bold text-primary small"></div>
+        </div>
+    </nav>
+
+    <div class="container py-3">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                
+                <div class="result-card" id="printableReport">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="text-start">
+                            <h2 class="fw-bold mb-0 text-primary">Breast Cancer Analysis Report</h2>
+                            <p class="text-muted small">Diagnostic Summary by Medscan+</p>
+                        </div>
+                        <div class="text-end small">
+                            <p class="mb-0"><strong>Patient Name:</strong> <span id="reportPatientName"></span></p>
+                            <p class="mb-0"><strong>Date:</strong> <span id="reportDate"></span></p>
+                            <p class="mb-0"><strong>Ref ID:</strong> <span id="reportID">#N/A</span></p>
+                        </div>
+                    </div>
+
+                    <div id="resultBox" class="text-center"></div>
+                    <hr class="my-4">
+
+                    <div class="row text-start mb-4">
+                        <div class="col-lg-5 mb-4 text-center border-end">
+                            <h5 class="fw-bold mb-3">Risk Assessment</h5>
+                            <div style="max-width: 170px; margin: 0 auto;"><canvas id="riskChart"></canvas></div>
+                            <p id="confidenceText" class="mt-3 fw-bold text-muted small"></p>
+                        </div>
+                        <div class="col-lg-7">
+                            <h5 class="fw-bold mb-3">Clinical Explanation</h5>
+                            <div id="reasonContent" class="reason-box"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-start">
+                        <h5 class="fw-bold mb-3 text-secondary">Input Parameters Analysis</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle">
+                                <thead class="table-light text-center">
+                                    <tr>
+                                        <th style="width: 80px;">#</th>
+                                        <th class="text-start ps-4">Assessments</th>
+                                        <th style="width: 250px;">Assessment Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientDataTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 border-top pt-3 text-muted small text-start">
+                        <p class="mb-0"><strong>Note:</strong> This result is produced by Medscan+. For verified results please consult with your Doctor.</p>
+                    </div>
+                </div>
+                <div id="actionButtons" class="mt-4 d-flex justify-content-center gap-3">
+                    <button onclick="downloadPDF()" class="btn btn-success btn-custom shadow">Download PDF Report</button>
+                    <a href="prediction.html" class="btn btn-outline-primary btn-custom">New Prediction</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // 1. Meta Data - Date Configuration
+        const now = new Date();
+        document.getElementById("reportDate").innerText = now.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+
+        // Nav user (Login account holder name)
+        const username = localStorage.getItem("userName") || "Guest";
+        document.getElementById("nav-user").innerText = "Hi, " + username;
+
+        // 2. Load Data
+        const rawData = localStorage.getItem("lastPrediction");
+        if (!rawData) return;
+        
+        const data = JSON.parse(rawData);
+        const inputs = data.inputs || data; 
+        const isMalignant = data.status === "Malignant" || data.prediction == 1;
+
+        // --- UPDATED: Reference ID Database Link Logic ---
+        // Profile table ke format (#id) ki tarah real Database insert ID ko read karega
+        const referenceId = data.id || data.insertId || inputs.id;
+        if (referenceId) {
+            document.getElementById("reportID").innerText = "#" + referenceId;
+        } else {
+            document.getElementById("reportID").innerText = "#N/A";
+        }
+
+        // Form se aaye huye asli patient ka naam yahan show hoga
+        const actualPatientName = inputs.patient_name || inputs.PatientName || username;
+        document.getElementById("reportPatientName").innerText = actualPatientName;
+
+        // 3. Result Visuals
+        document.getElementById("resultBox").innerHTML = `
+            <div class="result-icon ${isMalignant ? 'malignant' : 'benign'}">${isMalignant ? '⚠' : '✔'}</div>
+            <h1 class="${isMalignant ? 'malignant' : 'benign'} fw-bold">${isMalignant ? 'Malignant' : 'Benign'}</h1>
+        `;
+
+        document.getElementById("reasonContent").innerHTML = isMalignant ? 
+            `<p>Clinical indicators suggest abnormal cellular density and irregular growth patterns. Further diagnostic testing (Biopsy/Mammogram) is strongly recommended.</p>` : 
+            `<p>The recorded values are within expected clinical limits. No aggressive growth markers were identified by the AI model during this screening.</p>`;
+
+        // 4. TABLE MAPPING
+        const medicalFields = [
+            { keys: ['patient_name', 'PatientName'], label: 'Patient Name' },
+            { keys: ['radius_mean', 'radius', 'radiusMean'], label: 'Radius Mean' },
+            { keys: ['texture_mean', 'texture', 'textureMean'], label: 'Texture Mean' },
+            { keys: ['perimeter_mean', 'perimeter', 'perimeterMean'], label: 'Perimeter Mean' },
+            { keys: ['area_mean', 'area', 'areaMean'], label: 'Area Mean' },
+            { keys: ['smoothness_mean', 'smoothness', 'smoothnessMean'], label: 'Smoothness Mean' }
+        ];
+
+        let tableHTML = "";
+        medicalFields.forEach((field, index) => {
+            let userVal = "-"; 
+
+            for (let k of field.keys) {
+                if (inputs[k] !== undefined && inputs[k] !== null && inputs[k] !== "") {
+                    userVal = inputs[k];
+                    break;
+                }
+            }
+
+            if(index === 0 && userVal === "-") {
+                userVal = actualPatientName;
+            }
+
+            tableHTML += `<tr>
+                <td class="text-center fw-bold text-secondary">${index + 1}</td>
+                <td class="ps-4"><strong>${field.label}</strong></td>
+                <td class="text-center font-monospace fw-bold text-primary" style="font-size: 1.1rem;">
+                    ${userVal}
+                </td>
+            </tr>`;
+        });
+        document.getElementById("patientDataTable").innerHTML = tableHTML;
+
+        // 5. Chart
+        const probM = data.probability ? (data.probability * 100).toFixed(1) : (isMalignant ? 88.5 : 11.5);
+        document.getElementById('confidenceText').innerText = `Confidence Level: ${isMalignant ? probM : (100-probM).toFixed(1)}%`;
+        
+        new Chart(document.getElementById('riskChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [100-probM, probM],
+                    backgroundColor: ['#28a745', '#dc3545'],
+                    borderWidth: 0
+                }]
+            },
+            options: { cutout: '80%', plugins: { tooltip: { enabled: false } } }
+        });
+    });
+
+    async function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const canvas = await html2canvas(document.getElementById("printableReport"), { scale: 2, useCORS: true });
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        pdf.addImage(imgData, 'PNG', 10, 10, 190, (canvas.height * 190) / canvas.width);
+        pdf.save("Medical_Report.pdf");
+    }
+    </script>
+</body>
+</html>

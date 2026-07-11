@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Cancer | MedScan+</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafd; }
+        .medical-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 5px solid #0d6efd; }
+        .brand-container { display: flex; flex-direction: column; line-height: 1; }
+        .brand-subtitle { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #6c757d; font-weight: 700; margin-top: 3px; animation: subtitlePulse 3s ease-in-out infinite; }
+        @keyframes subtitlePulse { 0% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); color: #0d6efd; } 100% { opacity: 0.6; transform: scale(1); } }
+        .btn-hc { background-color: #0d6efd; color: white; padding: 8px 20px; border-radius: 50px; text-decoration: none; font-weight: 500; transition: 0.3s; border: none; }
+        .footer { background: #1a1a1a; color: white; padding: 40px 0 20px; margin-top: 50px; }
+
+        /* --- BUTTONS CSS DESIGN --- */
+        .btn-predict {
+            background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        }
+
+        .btn-predict:hover {
+            background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+        }
+
+        .btn-history {
+            display: inline-block;
+            text-align: center;
+            background-color: #ffffff;
+            color: #0d6efd;
+            border: 2px solid #0d6efd;
+            border-radius: 50px;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-history:hover {
+            background-color: #0d6efd;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.25);
+        }
+
+        /* Restricted Box Styling */
+        .restricted-box {
+            text-align: center;
+            padding: 30px 10px;
+        }
+        .restricted-icon {
+            font-size: 60px;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <div class="brand-container">
+                <span class="fw-bold text-primary fs-3">MedScan+</span>
+                <span class="brand-subtitle">Breast Cancer Detection</span>
+            </div>
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">Our Mission</a></li>
+                <li class="nav-item"><a class="nav-link active" href="prediction.html">Predict Cancer</a></li>
+                <li class="nav-item"><a class="nav-link" href="how-it-works.html">How-It-Works</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3" id="auth-buttons"></div>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="medical-card" id="pageContentCard">
+                
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+                    <p class="text-muted fw-semibold">Checking authentication state...</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const username = localStorage.getItem("userName");
+    const cardBody = document.getElementById("pageContentCard");
+    const authBtnArea = document.getElementById('auth-buttons');
+
+    // Navbar buttons state load time par hi update ho jayengi
+    if (username) {
+        authBtnArea.innerHTML = `
+            <span class="fw-bold text-primary">Hi, ${username}</span>
+            <a href="profile.html" class="btn-hc ms-2">Profile</a>
+            <button onclick="logoutAction()" class="btn btn-sm btn-outline-danger ms-2">Logout</button>
+        `;
+    } else {
+    // Agar login nahi hai: Toh blue background wala button dikhega
+    authBtnArea.innerHTML = `
+        <a href="login.html" class="btn btn-primary rounded-pill fw-semibold text-white">Login/Register</a>
+    `;
+}
+
+    // --- 2 SECONDS DELAY LOGIC ---
+    setTimeout(function() {
+        if (username) {
+            // --- 1. USER LOGGED IN HAI: Form Render Hoga ---
+            cardBody.innerHTML = `
+                <h2 class="text-center mb-4">Health Assessment Form</h2>
+                <p class="text-muted text-center mb-5">Please enter the measurements from your clinical report accurately.</p>
+
+                <form id="predictionForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Patient Name</label>
+                            <input type="text" name="patient_name" id="patient_name" class="form-control" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Radius Mean</label>
+                            <input type="text" name="radius_mean" id="radius_mean" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Texture Mean</label>
+                            <input type="text" name="texture_mean" id="texture_mean" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Perimeter Mean</label>
+                            <input type="text" name="perimeter_mean" id="perimeter_mean" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Area Mean</label>
+                            <input type="text" name="area_mean" id="area_mean" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Smoothness Mean</label>
+                            <input type="text" name="smoothness_mean" id="smoothness_mean" class="form-control" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn" class="btn btn-predict w-100 mt-4 py-2 fw-bold">Predict Result</button>
+                    <a href="profile.html" class="btn-history w-100 mt-3 py-2 fw-semibold">View Prediction History</a>
+                </form>
+            `;
+
+            // Event listener attach karein dynamic form submit par
+            document.getElementById("predictionForm").addEventListener("submit", handleFormSubmission);
+
+        } else {
+            // --- 2. GUEST USER HAI: 2 Sec baad Restricted card dikhega bina account create option ke ---
+            cardBody.innerHTML = `
+                <div class="restricted-box">
+                    <div class="restricted-icon">🔒</div>
+                    <h2 class="fw-bold text-dark mb-3">To Predict Cancer</h2>
+                    <p class="text-muted mb-4 fs-6">You must log in to your account to use the tumor analytics and breast cancer prediction system.</p>
+                    
+                    <div class="mx-auto" style="max-width: 350px;">
+                        <a href="login.html" class="btn btn-primary rounded-pill py-2.5 fw-bold w-100 shadow-sm">
+                            Register / Login
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+    }, 2000); // 2000 Milliseconds = 2 Seconds Delay
+});
+
+// Form processing Handler logic
+function handleFormSubmission(e) {
+    e.preventDefault();
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.innerText = "Processing...";
+    submitBtn.disabled = true;
+    
+    let data = {
+        patient_name: document.getElementById("patient_name").value,
+        radius_mean: document.getElementById("radius_mean").value,
+        texture_mean: document.getElementById("texture_mean").value,
+        perimeter_mean: document.getElementById("perimeter_mean").value,
+        area_mean: document.getElementById("area_mean").value,
+        smoothness_mean: document.getElementById("smoothness_mean").value
+    };
+
+    data.username = localStorage.getItem("userName") || "Guest"; 
+
+    fetch("http://localhost:5000/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+        if(result.status) {
+            result.inputs = data; 
+            localStorage.setItem("lastPrediction", JSON.stringify(result));
+            window.location.href = "result.html";
+        } else {
+            alert("Error: " + result.message);
+            submitBtn.innerText = "Predict Result";
+            submitBtn.disabled = false;
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Server error! Make sure Backend server is running.");
+        submitBtn.innerText = "Predict Result";
+        submitBtn.disabled = false;
+    });
+}
+
+// Log out action controller
+function logoutAction() {
+    localStorage.clear(); 
+    location.reload();
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

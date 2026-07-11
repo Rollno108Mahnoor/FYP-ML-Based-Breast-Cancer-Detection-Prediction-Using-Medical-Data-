@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Breast Cancer Prediction System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafd; color: #333; }
+
+        /* Navigation Styling */
+        .brand-container { display: flex; flex-direction: column; line-height: 1; }
+        .brand-subtitle {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+            color: #6c757d; font-weight: 700; margin-top: 3px;
+            animation: subtitlePulse 3s ease-in-out infinite;
+        }
+        @keyframes subtitlePulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); color: #0d6efd; }
+        }
+
+        /* Professional UI Elements */
+        .btn-hc {
+            background-color: #0d6efd; color: white; padding: 10px 25px;
+            border-radius: 50px; text-decoration: none; font-weight: 500;
+            transition: 0.3s; border: none; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        }
+        .btn-hc:hover { background-color: #0056b3; color: white; transform: translateY(-2px); }
+        
+        .benefit-card {
+            background: white; border-radius: 20px; padding: 25px;
+            transition: 0.3s; border: 1px solid rgba(0,0,0,0.05); height: 100%;
+        }
+        .benefit-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        
+        .icon-box {
+            width: 50px; height: 50px; background: #e7f1ff; 
+            border-radius: 12px; display: flex; align-items: center; 
+            justify-content: center; margin-bottom: 20px; color: #0d6efd; font-weight: 700;
+        }
+    </style>
+
+    <nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="brand-container">
+                    <span class="fw-bold text-primary fs-3">MedScan+</span>
+                    <span class="brand-subtitle">Breast Cancer Detection</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium active" href="about.html">Our Mission</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="prediction.html">Predict Cancer</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="how-it-works.html">How-It-Works</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3" id="auth-buttons">
+                    <a href="login.html" class="text-dark text-decoration-none fw-semibold">Login/Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row align-items-center mb-5">
+            <div class="col-md-7">
+                <h6 class="text-primary fw-bold text-uppercase mb-2" style="letter-spacing: 2px;">Precision Health</h6>
+                <h1 class="fw-bold mb-4" style="font-size: 2.8rem;">Breast Cancer Detection</span></h1>
+                <p class="lead text-muted mb-4">MedScan+ provides a high-precision digital environment for early-stage breast cancer risk assessment. We combine data-driven insights with a human-centric approach to healthcare.</p>
+                
+                <div class="d-flex gap-3">
+                    <a href="prediction.html" class="btn-hc">Start Free Scan</a>
+                    <a href="#benefits" class="btn btn-outline-secondary rounded-pill px-4">Learn More</a>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=600" class="img-fluid rounded-4 shadow-lg" alt="Medical Analysis">
+                </div>
+            </div>
+        </div>
+
+        <div id="benefits" class="row g-4 py-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">Why Trust MedScan+?</h2>
+                <p class="text-muted">Our platform is designed to provide clarity when it matters most.</p>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon-box">98%</div>
+                    <h5 class="fw-bold">High Precision</h5>
+                    <p class="text-muted small">Leveraging validated datasets, our analysis engine maintains a 98% accuracy rate in distinguishing health patterns.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon-box"><i class="bi bi-lightning-charge-fill">⚡</i></div>
+                    <h5 class="fw-bold">Instant Feedback</h5>
+                    <p class="text-muted small">Complex medical indicators are processed in real-time, providing you with a risk assessment in under 5 seconds.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon-box"><i class="bi bi-shield-check">🛡️</i></div>
+                    <h5 class="fw-bold">Secure Analysis</h5>
+                    <p class="text-muted small">Your data is handled with strict confidentiality protocols, ensuring a private and safe diagnostic experience.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-primary p-5 rounded-4 text-white text-center shadow-lg mt-5">
+            <h2 class="fw-bold mb-3">Commitment to Early Detection</h2>
+            <p class="opacity-75 mb-4 mx-auto" style="max-width: 700px;">Early diagnosis is the most powerful tool in modern medicine. MedScan+ is dedicated to providing the tools needed for proactive health management.</p>
+            <div class="alert alert-light py-2 px-4 d-inline-block rounded-pill text-primary fw-bold small">
+                Note: This tool is for professional risk assessment and should be followed by medical consultation.
+            </div>
+        </div>
+    </div>
+<!-- FOOTER SECTION START -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-box">
+            <h2>Breast Cancer Detection</h2>
+            <p>
+                Advanced machine learning system to predict breast cancer using medical data.
+                Fast, secure, and reliable diagnosis support.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href=index.html>Home</a></li>
+                <li><a href=about.html>About</a></li>
+                <li><a href=prediction.html>Detection</a></li>
+                <li><a href=how-it-works.html>Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <div>123@gmail.com</div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Breast Cancer Detection System | All Rights Reserved</p>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function updateNavbar() {
+        const username = localStorage.getItem("userName");
+        const authBtnArea = document.getElementById('auth-buttons');
+
+        if (username) {
+            // Agar user login hai: "Hi, Name", "Profile" aur "Logout" dikhao
+            authBtnArea.innerHTML = `
+                <span class="fw-bold me-2 text-primary">Hi, ${username}</span>
+                <a href="profile.html" class="btn-hc me-2" style="text-decoration:none; color:white;">Profile</a>
+                <button onclick="logout()" class="btn btn-outline-danger btn-sm rounded-pill">Logout</button>
+            `;
+        }else {
+    // Agar login nahi hai: Toh blue background wala button dikhega
+    authBtnArea.innerHTML = `
+        <a href="login.html" class="btn btn-primary rounded-pill fw-semibold text-white">Login/Register</a>
+    `;
+}
+    }
+
+    function logout() {
+        if(confirm("Are you sure you want to logout?")) {
+            localStorage.clear();
+            window.location.reload(); // Page refresh karke buttons update ho jayenge
+        }
+    }
+
+    // Page load hote hi function chalao
+    window.onload = updateNavbar;
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | MedicalData Predict</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafd; }
+
+        /* --- Brand & Animation Styling --- */
+        .brand-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .brand-subtitle {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6c757d;
+            font-weight: 700;
+            margin-top: 3px;
+            animation: subtitlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes subtitlePulse {
+            0% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); color: #0d6efd; }
+            100% { opacity: 0.6; transform: scale(1); }
+        }
+
+        .btn-hc {
+            background-color: #0d6efd;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            border: none;
+        }
+       
+
+</style>
+ <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html" style="text-decoration: none;">
+            <div class="brand-container">
+                <span class="fw-bold text-primary fs-3">MedScan+</span>
+                <span class="brand-subtitle">Breast Cancer Detection</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link px-3" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="about.html">Our Mission</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="prediction.html">Predict Cancer</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="how-it-works.html">How-It-Works</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3" id="auth-buttons">
+                <a href="login.html" class="text-dark text-decoration-none fw-semibold">Login/Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">How the System Processes Data</h2>
+            <p class="text-muted">A step-by-step breakdown of our methodology</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3 text-center">
+                <div class="p-4 bg-white shadow-sm rounded-4 h-100">
+                    <h1 class="display-4 text-primary opacity-25">01</h1>
+                    <h5>Data Collection</h5>
+                    <p class="small text-muted">Medical records and patient tissue cell characteristics are gathered into a structured dataset.</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="p-4 bg-white shadow-sm rounded-4 h-100 border-top border-primary border-4">
+                    <h1 class="display-4 text-primary opacity-25">02</h1>
+                    <h5>Preparation</h5>
+                    <p class="small text-muted">The data is cleaned and normalized to ensure that numerical values are consistent and error-free.</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="p-4 bg-white shadow-sm rounded-4 h-100">
+                    <h1 class="display-4 text-primary opacity-25">03</h1>
+                    <h5>Pattern Training</h5>
+                    <p class="small text-muted">The system studies thousands of historical cases to learn the difference between healthy and risk-prone cells.</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="p-4 bg-white shadow-sm rounded-4 h-100 border-top border-pink border-4">
+                    <h1 class="display-4 text-primary opacity-25">04</h1>
+                    <h5>Final Prediction</h5>
+                    <p class="small text-muted">When new data is entered, the system compares it against learned patterns to generate a risk report.</p>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+    
+    <!-- FOOTER SECTION START -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-box">
+            <h2>Breast Cancer Detection</h2>
+            <p>
+                Advanced machine learning system to predict breast cancer using medical data.
+                Fast, secure, and reliable diagnosis support.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href=index.html>Home</a></li>
+                <li><a href=about.html>About</a></li>
+                <li><a href=prediction.html>Detection</a></li>
+                <li><a href=how-it-works.html>Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <div>123@gmail.com</div>
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        <p>© 2026 Breast Cancer Detection System | All Rights Reserved</p>
+    </div>
+</footer>
+<!-- FOOTER SECTION END -->
+
+
+<script>
+    function updateNavbar() {
+        const username = localStorage.getItem("userName");
+        const authBtnArea = document.getElementById('auth-buttons');
+
+        if (username) {
+            // Agar user login hai: "Hi, Name", "Profile" aur "Logout" dikhao
+            authBtnArea.innerHTML = `
+                <span class="fw-bold me-2 text-primary">Hi, ${username}</span>
+                <a href="profile.html" class="btn-hc me-2" style="text-decoration:none; color:white;">Profile</a>
+                <button onclick="logout()" class="btn btn-outline-danger btn-sm rounded-pill">Logout</button>
+            `;
+        } else {
+    // Agar login nahi hai: Toh blue background wala button dikhega
+    authBtnArea.innerHTML = `
+        <a href="login.html" class="btn btn-primary rounded-pill fw-semibold text-white">Login/Register</a>
+    `;
+}
+    }
+
+    function logout() {
+        if(confirm("Are you sure you want to logout?")) {
+            localStorage.clear();
+            window.location.reload(); // Page refresh karke buttons update ho jayenge
+        }
+    }
+
+    // Page load hote hi function chalao
+    window.onload = updateNavbar;
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
